@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>花園世界：小五下英文奇幻花園大挑戰（何嘉仁 Super Fun 6）</title>
+  <!-- Google Fonts: Noto Sans TC + Fredoka + Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Nunito"', '"Noto Sans TC"', 'sans-serif'],
+            en: ['"Fredoka"', '"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAFDF7',
+            sage: {
+              50: '#F2F9F4',
+              100: '#E1F2E7',
+              200: '#C3E4D0',
+              500: '#52B788',
+              600: '#40916C',
+              700: '#2D6A4F',
+              900: '#1B3B2B',
+            },
+            honey: {
+              300: '#F3D88B',
+              400: '#E9C46A',
+              600: '#D97706',
+            },
+            blossom: {
+              100: '#FFE4EC',
+              400: '#FB7185',
+              500: '#E76F8B',
+            },
+            lavender: {
+              100: '#EDE9FE',
+              500: '#8B5CF6',
+              700: '#6D28D9',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Sunlit Botanical Conservatory Background */
+    body {
+      background-color: #FAFDF7;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(233, 196, 106, 0.20) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(231, 111, 139, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 80% 85%, rgba(82, 183, 136, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.10) 0%, transparent 40%);
+      color: #1B3B2B;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle Floating Cherry / Flower Petals */
+    .bg-petal {
+      position: fixed;
+      top: -24px;
+      width: 14px;
+      height: 10px;
+      border-radius: 100% 0 100% 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: petalDrift linear infinite;
+    }
+    @keyframes petalDrift {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(108vh) translateX(65px) rotate(320deg); opacity: 0; }
+    }
+
+    /* Botanical Card Surface */
+    .garden-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 2px solid #C3E4D0;
+      box-shadow: 0 12px 28px rgba(27, 59, 43, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Tactile Button */
+    .garden-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .garden-btn:active:not(:disabled) {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Blooming Stamp Badge */
+    .bloom-stamp {
+      background: linear-gradient(135deg, #FB7185 0%, #E76F8B 100%);
+      box-shadow: 0 4px 12px rgba(231, 111, 139, 0.4);
+      border: 2px dashed rgba(255, 255, 255, 0.85);
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake { animation: shake 0.36s ease-in-out; }
+
+    @keyframes hitPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .animate-hit { animation: hitPulse 0.3s ease-out; }
+
+    @keyframes speakerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(231, 111, 139, 0.45); }
+      50% { box-shadow: 0 0 0 14px rgba(231, 111, 139, 0); }
+    }
+    .animate-speaker { animation: speakerPulse 2s infinite; }
+
+    /* 3D Flip Card for Mystery Flower Reward */
+    .flip-scene {
+      perspective: 1100px;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      height: 330px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.75rem;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Reward Card Foil Gradients */
+    .foil-small {
+      background: linear-gradient(135deg, #2D6A4F 0%, #52B788 55%, #A7F3D0 100%);
+      box-shadow: 0 14px 32px rgba(45, 106, 79, 0.35);
+    }
+    .foil-medium {
+      background: linear-gradient(135deg, #B45309 0%, #E9C46A 55%, #FEF08A 100%);
+      box-shadow: 0 14px 34px rgba(217, 119, 6, 0.42);
+    }
+    .foil-large {
+      background: linear-gradient(135deg, #6D28D9 0%, #E76F8B 55%, #E9C46A 100%);
+      box-shadow: 0 16px 38px rgba(139, 92, 246, 0.48);
+    }
+
+    /* Celebratory Petal Confetti */
+    .confetti-petal {
+      position: fixed;
+      width: 12px;
+      height: 10px;
+      border-radius: 100% 0 100% 0;
+      top: -20px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall 2.4s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(680deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="relative selection:bg-honey-300 selection:text-sage-900">
+
+  <!-- Background Floating Petals Container -->
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-sage-700/95 backdrop-blur-md border-b-2 border-honey-400/70 shadow-md text-ivory">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Return to Garden Map -->
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-honey-400 to-blossom-500 border-2 border-white/60 flex items-center justify-center text-xl shadow group-hover:scale-105 transition">
+          🌿
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-wide text-white leading-tight">
+            花園世界・小五下英文大挑戰
+          </h1>
+          <p class="text-[11px] sm:text-xs text-sage-100/90 font-medium">
+            何嘉仁 Super Fun 6 複習秘境
+          </p>
+        </div>
+      </button>
+
+      <!-- Classroom Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Gardener Profile -->
+        <button onclick="openProfileModal()"
+          class="garden-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-sage-900/50 hover:bg-sage-900/75 border border-sage-200/40 text-xs sm:text-sm font-bold text-ivory">
+          <span>🪪</span>
+          <span id="profile-label" class="max-w-[115px] sm:max-w-[155px] truncate">輸入班級座號姓名</span>
+        </button>
+
+        <!-- Speech Speed Toggle -->
+        <button onclick="toggleSpeechRate()"
+          class="garden-btn flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sage-900/50 hover:bg-sage-900/75 border border-sage-200/40 text-xs sm:text-sm font-bold text-honey-300"
+          title="切換英文朗讀語速">
+          <span id="rate-label">🔊 1.0x 正常</span>
+        </button>
+
+        <!-- Sound FX Toggle -->
+        <button onclick="toggleSfx()" id="sfx-btn"
+          class="garden-btn px-2.5 py-1.5 rounded-xl bg-sage-900/50 hover:bg-sage-900/75 border border-sage-200/40 text-xs sm:text-sm font-bold text-honey-300"
+          title="開關遊戲音效">
+          🔔
+        </button>
+
+        <!-- Reward Basket Button -->
+        <button onclick="openBasketModal()"
+          class="garden-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-honey-400 to-amber-400 hover:from-honey-300 hover:to-amber-300 text-sage-900 font-black text-xs sm:text-sm shadow">
+          <span>🧺</span>
+          <span class="hidden sm:inline">花園獎勵籃</span>
+          <span id="basket-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-sage-900 text-honey-300 text-xs font-black">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main id="app-main" class="relative z-10 max-w-5xl mx-auto px-3 sm:px-5 py-5 sm:py-7 pb-16">
+    <!-- Rendered Dynamically -->
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Gardener Profile Modal -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/65 backdrop-blur-sm p-4">
+    <div class="garden-card w-full max-w-md rounded-3xl p-6 animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-black text-sage-900 flex items-center gap-2">
+          <span>🪪</span> 小園丁檔案
+        </h2>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-900 font-bold">✕</button>
+      </div>
+      <p class="text-sm text-sage-700 mb-4 font-medium">
+        輸入你的班級、座號與姓名，過關獎卡與「花園獎勵籃」都會顯示你的名字，方便截圖給老師兌換實體獎勵卡！
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-sage-900 mb-1">班級座號姓名（例如：503 08 林小花）</label>
+          <input id="profile-input" type="text" maxlength="24" placeholder="請輸入班級、座號與姓名"
+            class="w-full px-4 py-2.5 rounded-xl border-2 border-sage-200 bg-white text-sage-900 font-bold focus:outline-none focus:border-sage-600" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeProfileModal()" class="px-4 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-900 font-bold text-sm">取消</button>
+          <button onclick="saveProfile()" class="garden-btn px-5 py-2 rounded-xl bg-sage-700 hover:bg-sage-900 text-white font-bold text-sm shadow">儲存檔案</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Garden Reward Basket Modal -->
+  <div id="basket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/65 backdrop-blur-sm p-4">
+    <div class="garden-card w-full max-w-lg rounded-3xl p-5 sm:p-6 max-h-[88vh] flex flex-col animate-pop">
+      <div class="flex items-center justify-between pb-3 border-b border-sage-200">
+        <div>
+          <h2 class="text-xl font-black text-sage-900 flex items-center gap-2">
+            <span>🧺</span> 花園獎勵籃
+          </h2>
+          <p id="basket-student-tag" class="text-xs font-bold text-sage-600 mt-0.5"></p>
+        </div>
+        <button onclick="closeBasketModal()" class="w-8 h-8 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-900 font-bold">✕</button>
+      </div>
+
+      <!-- Blooming Stamps -->
+      <div class="mt-3 p-3 rounded-2xl bg-sage-50 border border-sage-200">
+        <div class="text-xs font-black text-sage-900 mb-2">🌸 四大花園據點綻放徽章</div>
+        <div class="grid grid-cols-4 gap-2" id="basket-stamps"></div>
+      </div>
+
+      <!-- Accumulated Card Counters -->
+      <div class="grid grid-cols-3 gap-2.5 my-3.5">
+        <div class="rounded-2xl p-2.5 text-center bg-emerald-50 border-2 border-emerald-300">
+          <div class="text-xl">🌱</div>
+          <div class="text-xs font-bold text-emerald-900">小獎卡</div>
+          <div id="bk-small" class="text-2xl font-black text-emerald-700">0</div>
+        </div>
+        <div class="rounded-2xl p-2.5 text-center bg-amber-50 border-2 border-amber-300">
+          <div class="text-xl">🌻</div>
+          <div class="text-xs font-bold text-amber-900">中獎卡</div>
+          <div id="bk-medium" class="text-2xl font-black text-amber-700">0</div>
+        </div>
+        <div class="rounded-2xl p-2.5 text-center bg-purple-50 border-2 border-purple-300">
+          <div class="text-xl">💐</div>
+          <div class="text-xs font-bold text-purple-900">大獎卡</div>
+          <div id="bk-large" class="text-2xl font-black text-purple-700">0</div>
+        </div>
+      </div>
+
+      <!-- Draw History Log -->
+      <div class="flex-1 overflow-y-auto pr-1 space-y-2 min-h-[110px]" id="basket-history"></div>
+
+      <!-- Footer -->
+      <div class="pt-4 mt-3 border-t border-sage-200 flex items-center justify-between gap-2">
+        <div id="reset-confirm-area">
+          <button onclick="showResetConfirm()" class="text-xs font-bold text-rose-600 hover:text-rose-800 underline">
+            清空紀錄（換下一位同學）
+          </button>
+        </div>
+        <button onclick="closeBasketModal()" class="garden-btn px-5 py-2 rounded-xl bg-sage-700 hover:bg-sage-900 text-white font-bold text-sm">
+          關閉獎勵籃
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. COMPLETE AUTHENTIC TEXTBOOK QUESTION BANK (何嘉仁 Super Fun 6 五下)
+     * 老師未來若要調整題庫，直接修改這個區塊即可！
+     *************************************************************************/
+    const CURRICULUM_DATA = {
+      title: "何嘉仁 Super Fun 6（五下）",
+      units: [
+        { id: "ALL", label: "全冊綜合 (L1–L4)", unitsIncluded: ["L1", "L2", "L3", "L4"] },
+        { id: "MID", label: "期中考範圍 (L1 + L2)", unitsIncluded: ["L1", "L2"] },
+        { id: "FIN", label: "期末考範圍 (L3 + L4)", unitsIncluded: ["L3", "L4"] },
+        { id: "L1",  label: "L1 正在做的動作", unitsIncluded: ["L1"] },
+        { id: "L2",  label: "L2 病症與疼痛", unitsIncluded: ["L2"] },
+        { id: "L3",  label: "L3 社區場所", unitsIncluded: ["L3"] },
+        { id: "L4",  label: "L4 交通工具", unitsIncluded: ["L4"] },
+      ],
+      vocab: [
+        // L1 正在做的動作 (7 items)
+        { unit: "L1", word: "cooking", zh: "正在煮飯", chunks: ["cook", "ing"], icon: "🍳" },
+        { unit: "L1", word: "jumping", zh: "正在跳躍", chunks: ["jump", "ing"], icon: "🦘" },
+        { unit: "L1", word: "sleeping", zh: "正在睡覺", chunks: ["sleep", "ing"], icon: "😴" },
+        { unit: "L1", word: "studying", zh: "正在讀書", chunks: ["stud", "y", "ing"], icon: "📖" },
+        { unit: "L1", word: "writing", zh: "正在寫字", chunks: ["writ", "ing"], icon: "✍️" },
+        { unit: "L1", word: "dancing", zh: "正在跳舞", chunks: ["danc", "ing"], icon: "💃" },
+        { unit: "L1", word: "running", zh: "正在跑步", chunks: ["run", "ning"], icon: "🏃" },
+
+        // L2 病症與疼痛 (9 items)
+        { unit: "L2", word: "fever", zh: "發燒", chunks: ["fe", "ver"], icon: "🤒" },
+        { unit: "L2", word: "runny nose", zh: "流鼻水", chunks: ["run", "ny", "nose"], icon: "🤧" },
+        { unit: "L2", word: "toothache", zh: "牙痛", chunks: ["tooth", "ache"], icon: "🦷" },
+        { unit: "L2", word: "headache", zh: "頭痛", chunks: ["head", "ache"], icon: "🤕" },
+        { unit: "L2", word: "leg", zh: "腿", chunks: ["l", "e", "g"], icon: "🦵" },
+        { unit: "L2", word: "foot", zh: "一隻腳", chunks: ["f", "oo", "t"], icon: "🦶" },
+        { unit: "L2", word: "feet", zh: "雙腳", chunks: ["f", "ee", "t"], icon: "👣" },
+        { unit: "L2", word: "hand", zh: "手", chunks: ["h", "a", "nd"], icon: "✋" },
+        { unit: "L2", word: "eye", zh: "眼睛", chunks: ["e", "y", "e"], icon: "👁️" },
+
+        // L3 社區場所 (8 items)
+        { unit: "L3", word: "park", zh: "公園", chunks: ["p", "ar", "k"], icon: "🏞️" },
+        { unit: "L3", word: "library", zh: "圖書館", chunks: ["li", "bra", "ry"], icon: "📚" },
+        { unit: "L3", word: "hospital", zh: "醫院", chunks: ["hos", "pi", "tal"], icon: "🏥" },
+        { unit: "L3", word: "supermarket", zh: "超級市場", chunks: ["su", "per", "mar", "ket"], icon: "🛒" },
+        { unit: "L3", word: "bookstore", zh: "書店", chunks: ["book", "store"], icon: "📖" },
+        { unit: "L3", word: "tea shop", zh: "茶飲店", chunks: ["tea", "shop"], icon: "🧋" },
+        { unit: "L3", word: "post office", zh: "郵局", chunks: ["post", "of", "fice"], icon: "📮" },
+        { unit: "L3", word: "zoo", zh: "動物園", chunks: ["z", "oo"], icon: "🦁" },
+
+        // L4 交通工具 (7 items)
+        { unit: "L4", word: "by bike", zh: "騎腳踏車", chunks: ["by", "bi", "ke"], icon: "🚲" },
+        { unit: "L4", word: "by bus", zh: "搭公車", chunks: ["by", "bus"], icon: "🚌" },
+        { unit: "L4", word: "by car", zh: "搭汽車", chunks: ["by", "car"], icon: "🚗" },
+        { unit: "L4", word: "by metro", zh: "搭捷運", chunks: ["by", "me", "tro"], icon: "🚇" },
+        { unit: "L4", word: "by train", zh: "搭火車", chunks: ["by", "tr", "ain"], icon: "🚆" },
+        { unit: "L4", word: "by scooter", zh: "騎摩托車", chunks: ["by", "scoo", "ter"], icon: "🛵" },
+        { unit: "L4", word: "on foot", zh: "走路", chunks: ["on", "foot"], icon: "🚶" },
+      ],
+      dialogues: [
+        // L1 正在做的動作 (8 questions)
+        {
+          unit: "L1",
+          speakerA: "What are you doing?",
+          zhHint: "你正在做什麼？",
+          options: ["I'm studying.", "I study.", "Yes, I am.", "I'm a student."],
+          answer: 0,
+          tip: "問句用現在進行式 What are you doing?，回答也要用 be 動詞 + V-ing（I'm studying.）喔！"
+        },
+        {
+          unit: "L1",
+          speakerA: "What is she doing?",
+          zhHint: "她正在做什麼？",
+          options: ["He's cooking.", "She cooking.", "She's cooking.", "Yes, she is."],
+          answer: 2,
+          tip: "現在進行式一定要有 be 動詞（She's = She is）加上 V-ing，不能漏掉 is 喔！"
+        },
+        {
+          unit: "L1",
+          speakerA: "What is he doing?",
+          zhHint: "他正在做什麼？",
+          options: ["He's writeing.", "He's writing.", "She's writing.", "He writes."],
+          answer: 1,
+          tip: "write 字尾有不發音的 e，加 ing 時要先去 e 再加 ing ➔ writing！"
+        },
+        {
+          unit: "L1",
+          speakerA: "Are you sleeping?",
+          zhHint: "你正在睡覺嗎？",
+          options: ["Yes, I do.", "No, I don't.", "No, I'm not. I'm reading.", "No, you aren't."],
+          answer: 2,
+          tip: "Are you...? 問句要用 I am / I'm not 回答，不要不小心選成 do / don't 喔！"
+        },
+        {
+          unit: "L1",
+          speakerA: "Is he running?",
+          zhHint: "他正在跑步嗎？",
+          options: ["Yes, he does.", "Yes, he's.", "Yes, he is.", "No, she isn't."],
+          answer: 2,
+          tip: "Is he...? 的肯定簡答是 Yes, he is.，注意肯定簡答的 he is 不能縮寫成 he's 喔！"
+        },
+        {
+          unit: "L1",
+          speakerA: "What are they doing?",
+          zhHint: "他們正在做什麼？",
+          options: ["They are danceing.", "They are dancing.", "They is dancing.", "Yes, they are."],
+          answer: 1,
+          tip: "dance 字尾有不發音的 e，加 ing 時要去 e 變成 dancing，且 they 要搭配 are！"
+        },
+        {
+          unit: "L1",
+          speakerA: "Is your sister jumping?",
+          zhHint: "你的姊姊／妹妹正在跳躍嗎？",
+          options: ["No, she isn't. She's sleeping.", "No, he isn't. He's sleeping.", "No, she doesn't.", "Yes, I am."],
+          answer: 0,
+          tip: "your sister 是女生，回答代名詞要用 she，且用 be 動詞 isn't 呼應 Is！"
+        },
+        {
+          unit: "L1",
+          speakerA: "What's Dad doing in the kitchen?",
+          zhHint: "爸爸正在廚房做什麼？",
+          options: ["She's cooking dinner.", "He's cooking dinner.", "He cooks dinner.", "Yes, he is."],
+          answer: 1,
+          tip: "What's Dad doing? 問現在正在做的動作，爸爸用 He，回答 He's cooking dinner.！"
+        },
+
+        // L2 病症與疼痛 (8 questions)
+        {
+          unit: "L2",
+          speakerA: "What's wrong?",
+          zhHint: "怎麼了？",
+          options: ["I has a fever.", "I am fever.", "I have a fever.", "Yes, I do."],
+          answer: 2,
+          tip: "表達「我發燒了」要用 I have a fever.，主詞是 I 所以動詞用原形 have！"
+        },
+        {
+          unit: "L2",
+          speakerA: "What's wrong with Tom?",
+          zhHint: "Tom 怎麼了？",
+          options: ["He have a toothache.", "He has a toothache.", "She has a toothache.", "He is toothache."],
+          answer: 1,
+          tip: "主詞是第三人稱單數 Tom（He），動詞 have 要改成 has ➔ He has a toothache."
+        },
+        {
+          unit: "L2",
+          speakerA: "What's wrong with Amy?",
+          zhHint: "Amy 怎麼了？",
+          options: ["She have a runny nose.", "He has a runny nose.", "She has a runny nose.", "She is a runny nose."],
+          answer: 2,
+          tip: "Amy 是女生（She），第三人稱單數現在式要用 has ➔ She has a runny nose."
+        },
+        {
+          unit: "L2",
+          speakerA: "Ouch! What's wrong?",
+          zhHint: "哎呀！怎麼了？",
+          options: ["My hand hurts.", "My hand hurt.", "My hands hurts.", "I hurt hand."],
+          answer: 0,
+          tip: "My hand（一隻手）是單數，所以動詞 hurt 要加上 s 變成 hurts！"
+        },
+        {
+          unit: "L2",
+          speakerA: "Why can't you run?",
+          zhHint: "你為什麼不能跑步？",
+          options: ["My feet hurts.", "My foot hurt.", "My feet hurt.", "My leg hurt."],
+          answer: 2,
+          tip: "feet（雙腳）是複數名詞，動詞保持原形 hurt 不加 s ➔ My feet hurt.！"
+        },
+        {
+          unit: "L2",
+          speakerA: "What's wrong with Leo?",
+          zhHint: "Leo 怎麼了？",
+          options: ["His legs hurts.", "His legs hurt.", "His leg hurt.", "Her legs hurt."],
+          answer: 1,
+          tip: "His legs（他的雙腿）是複數，所以動詞用原形 hurt（不加 s）！"
+        },
+        {
+          unit: "L2",
+          speakerA: "Does she have a headache?",
+          zhHint: "她頭痛嗎？",
+          options: ["Yes, she is.", "Yes, she has.", "Yes, she does.", "Yes, he does."],
+          answer: 2,
+          tip: "問句用助動詞 Does she 開頭，簡答也要用助動詞 Yes, she does. 來呼應！"
+        },
+        {
+          unit: "L2",
+          speakerA: "What's wrong with your sister?",
+          zhHint: "你的姊姊／妹妹怎麼了？",
+          options: ["Her eye hurt.", "Her eye hurts.", "His eye hurts.", "Her eyes hurts."],
+          answer: 1,
+          tip: "Her eye（一隻眼睛）是單數，動詞要加 s 變成 hurts ➔ Her eye hurts.！"
+        },
+
+        // L3 社區場所 (8 questions)
+        {
+          unit: "L3",
+          speakerA: "Where are you going?",
+          zhHint: "你要去哪裡？",
+          options: ["I'm go to the library.", "I'm going to the library.", "Yes, I am.", "I going to the library."],
+          answer: 1,
+          tip: "Where are you going? 要用現在進行式回答：I'm going to + 場所！"
+        },
+        {
+          unit: "L3",
+          speakerA: "Where is he going?",
+          zhHint: "他要去哪裡？",
+          options: ["He going to the post office.", "He's go to the post office.", "He's going to the post office.", "She's going to the post office."],
+          answer: 2,
+          tip: "回答 Where is he going? 記得保留 be 動詞與 going ➔ He's going to the post office."
+        },
+        {
+          unit: "L3",
+          speakerA: "Where's the bookstore?",
+          zhHint: "書店在哪裡？",
+          options: ["It's next the park.", "It's next to the park.", "It's going to the park.", "Yes, it is."],
+          answer: 1,
+          tip: "「在…旁邊」是固定片語 next to，千萬不能漏掉 to 喔！"
+        },
+        {
+          unit: "L3",
+          speakerA: "Where's the supermarket?",
+          zhHint: "超級市場在哪裡？",
+          options: ["It's in Green Street.", "It's at Green Street.", "It's on Green Street.", "It's next Green Street."],
+          answer: 2,
+          tip: "表示「在某條街／路上」時，街道名稱前面要用介系詞 on（on Green Street）！"
+        },
+        {
+          unit: "L3",
+          speakerA: "Are you going to the zoo?",
+          zhHint: "你要去動物園嗎？",
+          options: ["Yes, I do.", "Yes, I am.", "Yes, you are.", "No, I don't."],
+          answer: 1,
+          tip: "Are you...? 問句的肯定簡答是 Yes, I am.，不要跟 Do you...? 搞混囉！"
+        },
+        {
+          unit: "L3",
+          speakerA: "Where's the tea shop?",
+          zhHint: "茶飲店在哪裡？",
+          options: ["It's on Apple Road.", "It's in Apple Road.", "It's at Apple Road.", "Yes, it's on Apple Road."],
+          answer: 0,
+          tip: "Road（路）跟 Street（街）一樣，前面都要用介系詞 on ➔ It's on Apple Road.！"
+        },
+        {
+          unit: "L3",
+          speakerA: "Is Mia going to the hospital?",
+          zhHint: "Mia 要去醫院嗎？",
+          options: ["No, she doesn't.", "No, he isn't. He's going to the park.", "No, she isn't. She's going to the park.", "Yes, I am."],
+          answer: 2,
+          tip: "Mia 是女生（she），問句用 Is 開頭，所以否定回答用 No, she isn't.！"
+        },
+        {
+          unit: "L3",
+          speakerA: "I want to buy some books. Where can I go?",
+          zhHint: "我想買一些書。我可以去哪裡？",
+          options: ["You can go to the hospital.", "You can go to the bookstore.", "You can go to the tea shop.", "You can go to the zoo."],
+          answer: 1,
+          tip: "買書（buy some books）要去書店 bookstore 喔！"
+        },
+
+        // L4 交通工具 (8 questions)
+        {
+          unit: "L4",
+          speakerA: "How can I get to the zoo?",
+          zhHint: "我該怎麼去動物園？",
+          options: ["You can get there on metro.", "You can get there in metro.", "You can get there by metro.", "Yes, you can."],
+          answer: 2,
+          tip: "搭乘交通工具（metro, bus, train, car, bike, scooter）前面要用介系詞 by！"
+        },
+        {
+          unit: "L4",
+          speakerA: "How can I get to the park? It's very close.",
+          zhHint: "我該怎麼去公園？它非常近。",
+          options: ["You can get there by foot.", "You can get there on foot.", "You can get there in foot.", "You can get there at foot."],
+          answer: 1,
+          tip: "段考大魔王題！「走路」固定用 on foot，千萬不能選 by foot 喔！"
+        },
+        {
+          unit: "L4",
+          speakerA: "Can we get to the library by bike?",
+          zhHint: "我們可以騎腳踏車去圖書館嗎？",
+          options: ["Yes, we do.", "Yes, we are.", "Yes, we can.", "Yes, I am."],
+          answer: 2,
+          tip: "問句用助動詞 Can we 開頭，肯定簡答也要用 can ➔ Yes, we can.！"
+        },
+        {
+          unit: "L4",
+          speakerA: "Can we get to the hospital by train?",
+          zhHint: "我們可以搭火車去醫院嗎？",
+          options: ["No, we don't.", "No, we aren't.", "No, we can't. We can get there by bus.", "No, we can't. We can get there on bus."],
+          answer: 2,
+          tip: "Can we...? 否定簡答是 No, we can't.，搭公車要用 by bus！"
+        },
+        {
+          unit: "L4",
+          speakerA: "How can we get to the supermarket?",
+          zhHint: "我們該怎麼去超級市場？",
+          options: ["We can get there on scooter.", "We can get there by scooter.", "We can get there in scooter.", "Yes, we can."],
+          answer: 1,
+          tip: "騎摩托車是 by scooter，直接加在動詞片語 get there 後面！"
+        },
+        {
+          unit: "L4",
+          speakerA: "Can I get to the post office on foot?",
+          zhHint: "我可以走路去郵局嗎？",
+          options: ["Yes, I do.", "Yes, you can.", "Yes, you do.", "Yes, you are."],
+          answer: 1,
+          tip: "問句是 Can I...?（我可以…嗎？），對方回答「你可以」要用 Yes, you can.！"
+        },
+        {
+          unit: "L4",
+          speakerA: "How can I get to the tea shop?",
+          zhHint: "我該怎麼去茶飲店？",
+          options: ["You can get there by car.", "You can get there on car.", "It's next to the zoo.", "Yes, you can."],
+          answer: 0,
+          tip: "How can I get to...? 是在問交通方式，回答 You can get there by car.！"
+        },
+        {
+          unit: "L4",
+          speakerA: "Can we get to the bookstore by metro?",
+          zhHint: "我們可以搭捷運去書店嗎？",
+          options: ["No, we can't. We can get there by foot.", "No, we can't. We can get there on foot.", "No, we don't. We can get there on foot.", "Yes, we do."],
+          answer: 1,
+          tip: "Can we...? 否定回答用 No, we can't.，而且「走路」一定要選 on foot！"
+        }
+      ]
+    };
+
+    /*************************************************************************
+     * 2. FOUR GARDEN STATIONS & EXACT PASS / REWARD RULES
+     *************************************************************************/
+    const STAGES = [
+      {
+        id: 1,
+        icon: "🔔",
+        name: "風鈴花圃",
+        subtitle: "聽力打擊正確英單",
+        desc: "聆聽風鈴傳來的英文發音，迅速擊中正確的花瓣單字卡！",
+        maxMistakes: 0,
+        passLabel: "須全對過關（錯 0 題）",
+        rewardLabel: "小獎卡 1～6 張",
+        rewardColor: "emerald",
+        type: "vocab"
+      },
+      {
+        id: 2,
+        icon: "🌿",
+        name: "藤蔓溫室",
+        subtitle: "英文單字重組",
+        desc: "聽發音看中文，把散落的葉片音節方塊排回溫室花架！",
+        maxMistakes: 0,
+        passLabel: "須全對過關（錯 0 題）",
+        rewardLabel: "小獎卡 1～10 張",
+        rewardColor: "emerald",
+        type: "vocab"
+      },
+      {
+        id: 3,
+        icon: "☀️",
+        name: "陽光花房",
+        subtitle: "直接拼出英文單字",
+        desc: "使用防自動選字花房鍵盤，獨立拼出正確英文單字！",
+        maxMistakes: 3,
+        passLabel: "最多錯 3 題過關",
+        rewardLabel: "中獎卡 1～8 張",
+        rewardColor: "amber",
+        type: "vocab"
+      },
+      {
+        id: 4,
+        icon: "🦋",
+        name: "蝶舞涼亭",
+        subtitle: "對話選擇練習",
+        desc: "聽懂花園夥伴的提問，避開段考文法陷阱選出最佳回應！",
+        maxMistakes: 3,
+        passLabel: "最多錯 3 題過關",
+        rewardLabel: "中獎卡(1~8) 或 大獎卡(上限2張)",
+        rewardColor: "purple",
+        type: "dialogue"
+      }
+    ];
+
+    /*************************************************************************
+     * 3. GLOBAL STATE & LOCALSTORAGE PERSISTENCE
+     *************************************************************************/
+    const STORAGE_KEY_PROFILE = "garden_sf6_profile";
+    const STORAGE_KEY_BASKET = "garden_sf6_basket";
+
+    const state = {
+      view: "home", // 'home' | 'stage' | 'result'
+      selectedUnitId: "ALL",
+      speechRate: 1.0,
+      sfxEnabled: true,
+      profileName: localStorage.getItem(STORAGE_KEY_PROFILE) || "",
+      basket: loadBasket(),
+      run: null
+    };
+
+    function loadBasket() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_BASKET);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            small: parsed.small || 0,
+            medium: parsed.medium || 0,
+            large: parsed.large || 0,
+            clearedStages: Array.isArray(parsed.clearedStages) ? parsed.clearedStages : [],
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        }
+      } catch (e) {}
+      return { small: 0, medium: 0, large: 0, clearedStages: [], history: [] };
+    }
+
+    function saveBasket() {
+      try {
+        localStorage.setItem(STORAGE_KEY_BASKET, JSON.stringify(state.basket));
+      } catch (e) {}
+      updateHeaderUI();
+    }
+
+    /*************************************************************************
+     * 4. WEB AUDIO API (CHIMES) & WEB SPEECH API (TTS)
+     *************************************************************************/
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!state.sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === "click") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.05);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } else if (type === "correct") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        osc.frequency.setValueAtTime(783.99, now + 0.16);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.start(now);
+        osc.stop(now + 0.34);
+      } else if (type === "wrong") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(150, now + 0.2);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } else if (type === "bloom") {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((freq, idx) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "sine";
+          o.connect(g);
+          g.connect(ctx.destination);
+          const t = now + idx * 0.085;
+          o.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.13, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+          o.start(t);
+          o.stop(t + 0.39);
+        });
+      }
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = state.speechRate;
+        utter.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang === "en-US" && /Google|Samantha|Microsoft/i.test(v.name))
+                     || voices.find(v => v.lang.startsWith("en-US"))
+                     || voices.find(v => v.lang.startsWith("en"));
+        if (enVoice) utter.voice = enVoice;
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    /*************************************************************************
+     * 5. HELPER UTILITIES
+     *************************************************************************/
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeText(str) {
+      return str.replace(/\s+/g, "").toLowerCase();
+    }
+
+    function getSelectedUnitObj() {
+      return CURRICULUM_DATA.units.find(u => u.id === state.selectedUnitId) || CURRICULUM_DATA.units[0];
+    }
+
+    function getFilteredPool(type) {
+      const allowed = getSelectedUnitObj().unitsIncluded;
+      const source = type === "dialogue" ? CURRICULUM_DATA.dialogues : CURRICULUM_DATA.vocab;
+      return source.filter(item => allowed.includes(item.unit));
+    }
+
+    function initBackgroundPetals() {
+      const layer = document.getElementById("petals-layer");
+      if (!layer) return;
+      layer.innerHTML = "";
+      const colors = ["#FB7185", "#F9A8D4", "#E9C46A", "#A7F3D0", "#DDD6FE"];
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement("div");
+        p.className = "bg-petal";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.animationDuration = (9 + Math.random() * 9) + "s";
+        p.style.animationDelay = (Math.random() * 8) + "s";
+        layer.appendChild(p);
+      }
+    }
+
+    function spawnPetalConfetti() {
+      const colors = ["#FB7185", "#E76F8B", "#E9C46A", "#52B788", "#8B5CF6", "#FDE047"];
+      for (let i = 0; i < 46; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-petal";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (1.7 + Math.random() * 1.4) + "s";
+        el.style.animationDelay = (Math.random() * 0.35) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+    }
+
+    /*************************************************************************
+     * 6. HEADER & MODAL CONTROLS
+     *************************************************************************/
+    function updateHeaderUI() {
+      document.getElementById("profile-label").textContent = state.profileName || "輸入班級座號姓名";
+      document.getElementById("rate-label").textContent = state.speechRate === 1.0 ? "🔊 1.0x 正常" : "🐢 0.75x 慢速";
+      document.getElementById("sfx-btn").textContent = state.sfxEnabled ? "🔔" : "🔕";
+      const total = state.basket.small + state.basket.medium + state.basket.large;
+      document.getElementById("basket-count").textContent = total;
+    }
+
+    function toggleSpeechRate() {
+      playSfx("click");
+      state.speechRate = state.speechRate === 1.0 ? 0.75 : 1.0;
+      updateHeaderUI();
+    }
+
+    function toggleSfx() {
+      state.sfxEnabled = !state.sfxEnabled;
+      updateHeaderUI();
+      if (state.sfxEnabled) playSfx("click");
+    }
+
+    function openProfileModal() {
+      playSfx("click");
+      const modal = document.getElementById("profile-modal");
+      const input = document.getElementById("profile-input");
+      input.value = state.profileName;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById("profile-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveProfile() {
+      playSfx("click");
+      const val = document.getElementById("profile-input").value.trim();
+      state.profileName = val;
+      try { localStorage.setItem(STORAGE_KEY_PROFILE, val); } catch (e) {}
+      updateHeaderUI();
+      closeProfileModal();
+      if (state.view === "result") renderResult();
+    }
+
+    function openBasketModal() {
+      playSfx("click");
+      document.getElementById("bk-small").textContent = state.basket.small;
+      document.getElementById("bk-medium").textContent = state.basket.medium;
+      document.getElementById("bk-large").textContent = state.basket.large;
+      document.getElementById("basket-student-tag").textContent =
+        state.profileName ? `小園丁：${state.profileName}` : "尚未設定班級座號姓名";
+
+      // 4 Blooming Stamps
+      document.getElementById("basket-stamps").innerHTML = STAGES.map(st => {
+        const cleared = state.basket.clearedStages.includes(st.id);
+        return `
+          <div class="flex flex-col items-center p-2 rounded-xl border ${cleared ? "bg-white border-blossom-400/60" : "bg-sage-100/60 border-sage-200 opacity-55"}">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-black ${cleared ? "bloom-stamp text-white" : "bg-sage-200 text-sage-700"}">
+              ${cleared ? "🌸" : `L${st.id}`}
+            </div>
+            <div class="text-[11px] font-bold text-sage-900 mt-1 text-center leading-tight">${st.name}</div>
+          </div>`;
+      }).join("");
+
+      const historyEl = document.getElementById("basket-history");
+      if (state.basket.history.length === 0) {
+        historyEl.innerHTML = `
+          <div class="text-center py-7 text-sage-700/70 text-sm font-bold">
+            花園獎勵籃目前還是空的喔！<br>快去挑戰花園關卡、翻開神秘花語卡吧 🌸
+          </div>`;
+      } else {
+        historyEl.innerHTML = state.basket.history.map(item => {
+          const badgeClass = item.tier === "large"
+            ? "bg-purple-100 text-purple-900 border-purple-300"
+            : item.tier === "medium"
+            ? "bg-amber-100 text-amber-900 border-amber-300"
+            : "bg-emerald-100 text-emerald-900 border-emerald-300";
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-sage-200 shadow-sm">
+              <div>
+                <div class="text-sm font-black text-sage-900">${escapeHtml(item.stageName)} <span class="text-xs font-medium text-sage-600">(${escapeHtml(item.unitLabel)})</span></div>
+                <div class="text-[11px] text-sage-600/80">${escapeHtml(item.time)}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg border text-xs font-black whitespace-nowrap ${badgeClass}">
+                ${escapeHtml(item.tierLabel)} × ${item.count} 張
+              </span>
+            </div>`;
+        }).join("");
+      }
+
+      document.getElementById("reset-confirm-area").innerHTML = `
+        <button onclick="showResetConfirm()" class="text-xs font-bold text-rose-600 hover:text-rose-800 underline">
+          清空紀錄（換下一位同學）
+        </button>`;
+
+      const modal = document.getElementById("basket-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function showResetConfirm() {
+      document.getElementById("reset-confirm-area").innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-rose-700">確定清空？</span>
+          <button onclick="confirmResetBasket()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">確定</button>
+          <button onclick="openBasketModal()" class="px-2.5 py-1 rounded-lg bg-sage-100 text-sage-900 text-xs font-bold">取消</button>
+        </div>`;
+    }
+
+    function confirmResetBasket() {
+      playSfx("click");
+      state.basket = { small: 0, medium: 0, large: 0, clearedStages: [], history: [] };
+      saveBasket();
+      openBasketModal();
+      if (state.view === "home") renderHome();
+    }
+
+    function closeBasketModal() {
+      const modal = document.getElementById("basket-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /*************************************************************************
+     * 7. HOME VIEW (BOTANICAL GARDEN MAP)
+     *************************************************************************/
+    function goHome() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      state.view = "home";
+      state.run = null;
+      renderHome();
+    }
+
+    function selectUnit(unitId) {
+      playSfx("click");
+      state.selectedUnitId = unitId;
+      renderHome();
+    }
+
+    function renderHome() {
+      const unitObj = getSelectedUnitObj();
+      const vocabCount = getFilteredPool("vocab").length;
+      const dialogueCount = getFilteredPool("dialogue").length;
+      const isSingleUnit = unitObj.unitsIncluded.length === 1;
+
+      const main = document.getElementById("app-main");
+      main.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <!-- Hero Garden Conservatory Banner -->
+          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sage-700 via-sage-600 to-emerald-800 border-2 border-honey-400/70 p-5 sm:p-7 shadow-xl text-ivory">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/30 text-honey-300 text-xs font-bold mb-2.5">
+                  <span>🌷</span> 四大花園據點自由點選・過關翻開神秘花語卡
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                  歡迎來到 <span class="text-honey-300">Super Fun 6</span> 奇幻花園！
+                </h2>
+                <p class="text-sm sm:text-base text-sage-50/90 mt-1.5 max-w-2xl">
+                  先選擇複習範圍，再自由點選四座花園關卡。第一、二關須全對過關；第三、四關最多可錯 3 題，過關就能蓋上「🌸 已綻放」印章並抽取獎勵卡！
+                </p>
+              </div>
+              <div class="px-4 py-2.5 rounded-2xl bg-sage-900/45 border border-white/25 text-center shrink-0">
+                <div class="text-[11px] text-honey-300 font-bold">目前範圍題庫</div>
+                <div class="text-sm font-black text-white mt-0.5">
+                  單字 ${vocabCount} 個 ・ 對話 ${dialogueCount} 題
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Unit Scope Filter -->
+          <section class="garden-card rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="text-sm font-black text-sage-900 flex items-center gap-1.5">
+                <span>🌱</span> 選擇花園複習範圍（目前：${escapeHtml(unitObj.label)}）
+              </h3>
+              <span class="text-xs font-bold text-sage-600">
+                ${isSingleUnit ? "單一單元：出題為該單元全部題目（不重複）" : "綜合範圍：每關隨機出 10 題"}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${CURRICULUM_DATA.units.map(u => {
+                const active = u.id === state.selectedUnitId;
+                return `
+                  <button onclick="selectUnit('${u.id}')"
+                    class="garden-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${
+                      active
+                        ? "bg-sage-700 text-white border-sage-700 shadow-md"
+                        : "bg-white hover:bg-sage-50 text-sage-900 border-sage-200"
+                    }">
+                    ${escapeHtml(u.label)}
+                  </button>`;
+              }).join("")}
+            </div>
+          </section>
+
+          <!-- Winding Vine Path + 4 Garden Stations -->
+          <section class="relative">
+            <!-- Winding Stone/Vine SVG Path (Desktop) -->
+            <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 240 130 Q 500 60 760 130 T 240 390 Q 500 460 760 390"
+                fill="none" stroke="#52B788" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round" opacity="0.35" />
+            </svg>
+
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              ${STAGES.map(st => {
+                const cleared = state.basket.clearedStages.includes(st.id);
+                const badgeStyle = st.rewardColor === "purple"
+                  ? "bg-lavender-100 text-lavender-700 border-purple-300"
+                  : st.rewardColor === "amber"
+                  ? "bg-amber-100 text-amber-900 border-amber-300"
+                  : "bg-emerald-100 text-emerald-900 border-emerald-300";
+
+                const poolLen = st.type === "dialogue" ? dialogueCount : vocabCount;
+                const qCount = Math.min(10, poolLen);
+
+                return `
+                  <div class="garden-card relative rounded-3xl p-5 flex flex-col justify-between hover:-translate-y-1 transition duration-200">
+                    ${cleared ? `
+                      <div class="bloom-stamp absolute -top-3 -right-2 px-3 py-1 rounded-full text-white text-xs font-black rotate-6 z-20">
+                        🌸 已綻放
+                      </div>` : ""}
+
+                    <div>
+                      <div class="flex items-start justify-between gap-3 pr-4">
+                        <div class="flex items-center gap-3">
+                          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sage-600 to-sage-700 border-2 border-honey-400/70 flex items-center justify-center text-3xl shadow-md shrink-0">
+                            ${st.icon}
+                          </div>
+                          <div>
+                            <div class="text-xs font-black tracking-wider text-sage-600 uppercase">第 ${st.id} 關 ・ ${st.name}</div>
+                            <h3 class="text-xl font-black text-sage-900 leading-snug">${st.subtitle}</h3>
+                          </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-sage-700 text-honey-300 text-xs font-black shrink-0">
+                          共 ${qCount} 題
+                        </span>
+                      </div>
+                      <p class="text-sm text-sage-900/80 mt-3 font-medium">
+                        ${st.desc}
+                      </p>
+                      <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sage-100 text-sage-900 text-xs font-bold">
+                          🎯 ${st.passLabel}
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-black ${badgeStyle}">
+                          🎁 ${st.rewardLabel}
+                        </span>
+                      </div>
+                    </div>
+
+                    <button onclick="startStage(${st.id})"
+                      class="garden-btn mt-5 w-full py-3 rounded-2xl bg-gradient-to-r from-sage-600 to-sage-700 hover:from-sage-500 hover:to-sage-600 text-white font-black text-base shadow-md flex items-center justify-center gap-2">
+                      <span>${cleared ? `再次漫步第 ${st.id} 關` : `進入第 ${st.id} 關挑戰`}</span>
+                      <span>➔</span>
+                    </button>
+                  </div>`;
+              }).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 8. STAGE ENGINE
+     *************************************************************************/
+    function startStage(stageId) {
+      playSfx("click");
+      const stage = STAGES.find(s => s.id === stageId);
+      const unitObj = getSelectedUnitObj();
+      const pool = getFilteredPool(stage.type);
+      const targetCount = Math.min(10, pool.length);
+      const questions = shuffle(pool).slice(0, targetCount);
+
+      state.view = "stage";
+      state.run = {
+        stage,
+        unitLabel: unitObj.label,
+        questions,
+        index: 0,
+        correctCount: 0,
+        mistakes: 0,
+        missedItems: [],
+        answered: false,
+        s1Options: [],
+        s2Tiles: [],
+        s2Selected: [],
+        s3Input: "",
+        s3HintsUsed: 0,
+        s4ShowZh: false,
+        hasDrawn: false,
+        isFlipped: false,
+        drawResult: null
+      };
+
+      prepareQuestion();
+    }
+
+    function prepareQuestion() {
+      const run = state.run;
+      if (!run) return;
+      if (run.index >= run.questions.length) {
+        finishStage();
+        return;
+      }
+
+      run.answered = false;
+      const q = run.questions[run.index];
+
+      if (run.stage.id === 1) {
+        // Smart distractors: prioritize same unit or similar starting letter/length
+        const sameUnit = CURRICULUM_DATA.vocab.filter(v => v.word !== q.word && v.unit === q.unit);
+        const similar = CURRICULUM_DATA.vocab.filter(v => v.word !== q.word && v.unit !== q.unit && (v.word[0] === q.word[0] || Math.abs(v.word.length - q.word.length) <= 2));
+        const others = CURRICULUM_DATA.vocab.filter(v => v.word !== q.word && v.unit !== q.unit);
+        const uniquePool = [];
+        [...shuffle(sameUnit), ...shuffle(similar), ...shuffle(others)].forEach(item => {
+          if (!uniquePool.some(u => u.word === item.word)) uniquePool.push(item);
+        });
+        run.s1Options = shuffle([q, ...uniquePool.slice(0, 3)]);
+      } else if (run.stage.id === 2) {
+        const tiles = q.chunks.map((text, idx) => ({ id: idx, text }));
+        let shuffled = shuffle(tiles);
+        if (shuffled.map(t => t.text).join("") === q.chunks.join("") && tiles.length > 1) {
+          shuffled = [...shuffled.slice(1), shuffled[0]];
+        }
+        run.s2Tiles = shuffled;
+        run.s2Selected = [];
+      } else if (run.stage.id === 3) {
+        run.s3Input = "";
+        run.s3HintsUsed = 0;
+      } else if (run.stage.id === 4) {
+        run.s4ShowZh = false;
+      }
+
+      renderStage();
+
+      setTimeout(() => {
+        if (state.view === "stage" && state.run === run) {
+          speakText(run.stage.id === 4 ? q.speakerA : q.word);
+        }
+      }, 240);
+    }
+
+    function renderStageHeader() {
+      const run = state.run;
+      const st = run.stage;
+      const total = run.questions.length;
+      const current = run.index + 1;
+      const pct = Math.round(((current - 1) / total) * 100);
+      const danger = run.mistakes > st.maxMistakes;
+
+      // Remaining allowance hearts/petals for stages 3 & 4
+      let mistakeBadge = "";
+      if (st.maxMistakes === 0) {
+        mistakeBadge = `
+          <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-black border ${
+            danger ? "bg-rose-100 border-rose-400 text-rose-800" : "bg-emerald-100 border-emerald-400 text-emerald-900"
+          }">
+            錯誤：${run.mistakes} / 須全對
+          </span>`;
+      } else {
+        const remaining = Math.max(0, st.maxMistakes - run.mistakes);
+        const hearts = "🌸".repeat(remaining) + "🥀".repeat(Math.min(st.maxMistakes, run.mistakes));
+        mistakeBadge = `
+          <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-black border ${
+            danger ? "bg-rose-100 border-rose-400 text-rose-800" : "bg-blossom-100 border-blossom-400 text-sage-900"
+          }">
+            容錯花瓣：${hearts} (${run.mistakes}/${st.maxMistakes})
+          </span>`;
+      }
+
+      return `
+        <div class="mb-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="goHome()" class="garden-btn px-3.5 py-1.5 rounded-xl bg-sage-700 hover:bg-sage-900 text-white text-xs sm:text-sm font-bold shadow">
+              ← 回到花園地圖
+            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-white border border-sage-200 text-xs sm:text-sm font-black text-sage-900 shadow-sm">
+                ${st.icon} 第 ${st.id} 關：${st.name}
+              </span>
+              ${mistakeBadge}
+            </div>
+          </div>
+
+          <div class="w-full bg-sage-100 rounded-full h-3.5 p-0.5 border border-sage-200">
+            <div class="bg-gradient-to-r from-sage-500 via-honey-400 to-blossom-500 h-full rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+          <div class="flex justify-between text-xs font-bold text-sage-700 px-1">
+            <span>範圍：${escapeHtml(run.unitLabel)}</span>
+            <span>進度：第 ${current} / ${total} 題</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage() {
+      const run = state.run;
+      const main = document.getElementById("app-main");
+      let bodyHtml = "";
+      if (run.stage.id === 1) bodyHtml = renderStage1Body();
+      else if (run.stage.id === 2) bodyHtml = renderStage2Body();
+      else if (run.stage.id === 3) bodyHtml = renderStage3Body();
+      else if (run.stage.id === 4) bodyHtml = renderStage4Body();
+
+      main.innerHTML = `
+        <div class="max-w-3xl mx-auto animate-pop">
+          ${renderStageHeader()}
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * STAGE 1: 風鈴花圃 — 聽力打擊正確英單
+     *************************************************************************/
+    function renderStage1Body() {
+      const run = state.run;
+      const q = run.questions[run.index];
+
+      return `
+        <div class="garden-card rounded-3xl p-5 sm:p-7">
+          <div class="text-center mb-6">
+            <p class="text-xs font-black text-sage-600 uppercase tracking-wider mb-3">Windbell Flowerbed ・ Listen & Strike</p>
+            <button onclick="speakText('${escapeHtml(q.word).replace(/'/g, "\\'")}')"
+              class="garden-btn animate-speaker inline-flex items-center gap-3 px-7 py-4 rounded-full bg-gradient-to-r from-blossom-500 to-blossom-400 hover:from-blossom-400 hover:to-rose-400 text-white font-black text-lg shadow-lg border-2 border-white">
+              <span class="text-2xl">🌸🔊</span>
+              <span>再聽一次花語發音</span>
+            </button>
+            <p class="text-xs text-sage-700 mt-3 font-bold">點擊下方正確的花瓣單字卡！</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${run.s1Options.map((opt, idx) => `
+              <button onclick="handleStage1Pick(${idx})" id="s1-opt-${idx}"
+                class="garden-btn p-5 rounded-2xl bg-gradient-to-b from-white to-sage-50 hover:from-blossom-100/50 hover:to-white border-2 border-sage-200 hover:border-blossom-400 text-center shadow-sm">
+                <div class="text-2xl font-en font-bold text-sage-900 tracking-wide">${escapeHtml(opt.word)}</div>
+              </button>
+            `).join("")}
+          </div>
+
+          <div id="stage-feedback" class="mt-5"></div>
+        </div>
+      `;
+    }
+
+    function handleStage1Pick(idx) {
+      const run = state.run;
+      if (run.answered) return;
+      run.answered = true;
+
+      const q = run.questions[run.index];
+      const picked = run.s1Options[idx];
+      const isCorrect = picked.word === q.word;
+
+      const btn = document.getElementById(`s1-opt-${idx}`);
+      const fb = document.getElementById("stage-feedback");
+
+      if (isCorrect) {
+        run.correctCount++;
+        playSfx("correct");
+        btn.className = "p-5 rounded-2xl bg-sage-600 border-2 border-sage-700 text-center text-white shadow-md animate-hit";
+        btn.innerHTML = `<div class="text-2xl font-en font-bold">${escapeHtml(picked.word)}</div><div class="text-sm font-bold mt-1">${picked.icon} 命中！${escapeHtml(picked.zh)}</div>`;
+        fb.innerHTML = `
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-900">
+            <div class="font-black">✅ 聽力超精準！答對囉！</div>
+            <button onclick="nextQuestion()" class="garden-btn px-5 py-2 rounded-xl bg-sage-700 hover:bg-sage-900 text-white font-black text-sm">下一題 ➔</button>
+          </div>`;
+      } else {
+        run.mistakes++;
+        run.missedItems.push({ en: q.word, zh: q.zh });
+        playSfx("wrong");
+        btn.className = "p-5 rounded-2xl bg-rose-500 border-2 border-rose-700 text-center text-white shadow-md animate-shake";
+
+        const rightIdx = run.s1Options.findIndex(o => o.word === q.word);
+        const rightBtn = document.getElementById(`s1-opt-${rightIdx}`);
+        if (rightBtn) {
+          rightBtn.className = "p-5 rounded-2xl bg-sage-600 border-2 border-sage-700 text-center text-white shadow-md";
+          rightBtn.innerHTML = `<div class="text-2xl font-en font-bold">${escapeHtml(q.word)}</div><div class="text-sm font-bold mt-1">${q.icon} 正確答案：${escapeHtml(q.zh)}</div>`;
+        }
+
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-900">
+            <div class="font-bold text-sm sm:text-base">❌ 差一點喔！正確是 <span class="font-en font-black underline">${escapeHtml(q.word)}</span>（${escapeHtml(q.zh)}）</div>
+            <button onclick="nextQuestion()" class="garden-btn px-5 py-2 rounded-xl bg-sage-900 hover:bg-sage-700 text-white font-black text-sm">下一題 ➔</button>
+          </div>`;
+      }
+    }
+
+    /*************************************************************************
+     * STAGE 2: 藤蔓溫室 — 英文單字重組
+     *************************************************************************/
+    function renderStage2Body() {
+      const run = state.run;
+      const q = run.questions[run.index];
+      const hasSpace = q.word.includes(" ");
+
+      return `
+        <div class="garden-card rounded-3xl p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-5 pb-4 border-b border-sage-200">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-sage-100 flex items-center justify-center text-3xl">${q.icon}</div>
+              <div>
+                <div class="text-xs font-black text-sage-600 uppercase">Vine Greenhouse ・ Unscramble</div>
+                <div class="text-2xl sm:text-3xl font-black text-sage-900">${escapeHtml(q.zh)}</div>
+                ${hasSpace ? `<div class="text-xs font-bold text-sage-600">（片語空格會自動判斷，依序點擊方塊即可）</div>` : ""}
+              </div>
+            </div>
+            <button onclick="speakText('${escapeHtml(q.word).replace(/'/g, "\\'")}')"
+              class="garden-btn flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-honey-400 hover:bg-honey-300 text-sage-900 font-black text-sm shadow">
+              <span>🔊</span> 聽發音
+            </button>
+          </div>
+
+          <!-- Answer Slots -->
+          <div class="mb-5">
+            <div class="text-xs font-bold text-sage-700 mb-2">溫室花架拼字區（點擊已放上的葉片可退回）：</div>
+            <div class="min-h-[76px] p-3 rounded-2xl bg-sage-50 border-2 border-dashed border-sage-500/50 flex flex-wrap items-center justify-center gap-2">
+              ${run.s2Selected.length === 0
+                ? `<span class="text-sm font-bold text-sage-600/50">請依序點擊下方葉片音節方塊...</span>`
+                : run.s2Selected.map((tile, idx) => `
+                  <button onclick="removeStage2Tile(${idx})" ${run.answered ? "disabled" : ""}
+                    class="garden-btn px-4 py-2.5 rounded-xl bg-sage-600 text-white font-en font-bold text-xl shadow border-b-4 border-sage-900">
+                    ${escapeHtml(tile.text)}
+                  </button>
+                `).join("")
+              }
+            </div>
+          </div>
+
+          <!-- Scrambled Leaf/Petal Tiles -->
+          <div class="mb-6">
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              ${run.s2Tiles.map(tile => {
+                const used = run.s2Selected.some(s => s.id === tile.id);
+                return `
+                  <button onclick="pickStage2Tile(${tile.id})" ${used || run.answered ? "disabled" : ""}
+                    class="garden-btn px-4 py-3 rounded-xl font-en font-bold text-xl border-b-4 transition ${
+                      used
+                        ? "bg-sage-100 text-sage-200 border-sage-200 cursor-not-allowed opacity-40"
+                        : "bg-white hover:bg-blossom-100/60 text-sage-900 border-sage-200 hover:border-blossom-400 shadow"
+                    }">
+                    ${escapeHtml(tile.text)}
+                  </button>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div id="s2-actions" class="${run.answered ? "hidden" : "flex"} items-center justify-center gap-3">
+            <button onclick="clearStage2()" class="garden-btn px-5 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-900 font-bold text-sm">
+              ↺ 清除重排
+            </button>
+            <button onclick="submitStage2()" ${run.s2Selected.length === 0 ? "disabled" : ""}
+              class="garden-btn px-7 py-2.5 rounded-xl bg-sage-700 hover:bg-sage-900 disabled:opacity-40 text-white font-black text-base shadow">
+              ✓ 送出確認
+            </button>
+          </div>
+
+          <div id="stage-feedback" class="mt-4"></div>
+        </div>
+      `;
+    }
+
+    function pickStage2Tile(tileId) {
+      const run = state.run;
+      if (run.answered) return;
+      const tile = run.s2Tiles.find(t => t.id === tileId);
+      if (!tile || run.s2Selected.some(s => s.id === tileId)) return;
+      playSfx("click");
+      run.s2Selected.push(tile);
+      renderStage();
+    }
+
+    function removeStage2Tile(selIdx) {
+      const run = state.run;
+      if (run.answered) return;
+      playSfx("click");
+      run.s2Selected.splice(selIdx, 1);
+      renderStage();
+    }
+
+    function clearStage2() {
+      const run = state.run;
+      if (run.answered) return;
+      playSfx("click");
+      run.s2Selected = [];
+      renderStage();
+    }
+
+    function submitStage2() {
+      const run = state.run;
+      if (run.answered || run.s2Selected.length === 0) return;
+      run.answered = true;
+
+      const q = run.questions[run.index];
+      const userStr = run.s2Selected.map(t => t.text).join("");
+      const isCorrect = normalizeText(userStr) === normalizeText(q.word);
+
+      document.getElementById("s2-actions").classList.add("hidden");
+      const fb = document.getElementById("stage-feedback");
+
+      if (isCorrect) {
+        run.correctCount++;
+        playSfx("correct");
+        speakText(q.word);
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-900 animate-hit">
+            <div class="font-black">✅ 藤蔓花架拼好囉！<span class="font-en ml-1">${escapeHtml(q.word)}</span></div>
+            <button onclick="nextQuestion()" class="garden-btn px-5 py-2 rounded-xl bg-sage-700 hover:bg-sage-900 text-white font-black text-sm">下一題 ➔</button>
+          </div>`;
+      } else {
+        run.mistakes++;
+        run.missedItems.push({ en: q.word, zh: q.zh });
+        playSfx("wrong");
+        speakText(q.word);
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-900 animate-shake">
+            <div class="font-bold text-sm sm:text-base">❌ 拼法不太一樣喔！正確是：<span class="font-en font-black text-lg underline ml-1">${escapeHtml(q.word)}</span></div>
+            <button onclick="nextQuestion()" class="garden-btn px-5 py-2 rounded-xl bg-sage-900 hover:bg-sage-700 text-white font-black text-sm">下一題 ➔</button>
+          </div>`;
+      }
+    }
+
+    /*************************************************************************
+     * STAGE 3: 陽光花房 — 直接拼出英文單字 (防自動選字鍵盤 + 露珠提示)
+     *************************************************************************/
+    function renderStage3Body() {
+      const run = state.run;
+      const q = run.questions[run.index];
+      const targetChars = q.word.split("");
+      const typedNoSpace = run.s3Input.replace(/\s+/g, "");
+
+      let charCursor = 0;
+      const slotsHtml = targetChars.map(ch => {
+        if (ch === " ") {
+          return `<span class="w-4 sm:w-6 inline-block"></span>`;
+        }
+        const typedChar = typedNoSpace[charCursor] || "";
+        const isCurrent = charCursor === typedNoSpace.length && !run.answered;
+        charCursor++;
+        return `
+          <span class="inline-flex items-center justify-center w-8 h-11 sm:w-10 sm:h-12 rounded-xl font-en font-bold text-xl sm:text-2xl border-2 transition ${
+            typedChar
+              ? "bg-white border-sage-600 text-sage-900 shadow-sm"
+              : isCurrent
+              ? "bg-amber-50 border-honey-600 text-sage-900 ring-2 ring-honey-300"
+              : "bg-sage-50 border-sage-200 text-transparent"
+          }">
+            ${escapeHtml(typedChar || "_")}
+          </span>`;
+      }).join("");
+
+      const rows = [
+        ["Q","W","E","R","T","Y","U","I","O","P"],
+        ["A","S","D","F","G","H","J","K","L"],
+        ["Z","X","C","V","B","N","M"]
+      ];
+
+      const hintsLeft = 2 - run.s3HintsUsed;
+
+      return `
+        <div class="garden-card rounded-3xl p-4 sm:p-7">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-5 pb-4 border-b border-sage-200">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center text-3xl">${q.icon}</div>
+              <div>
+                <div class="text-xs font-black text-sage-600 uppercase">Sunlit Conservatory ・ Spell the Word</div>
+                <div class="text-2xl sm:text-3xl font-black text-sage-900">${escapeHtml(q.zh)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="useStage3Hint()" ${hintsLeft <= 0 || run.answered ? "disabled" : ""}
+                class="garden-btn px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 disabled:opacity-40 text-sky-900 font-bold text-xs sm:text-sm">
+                💧 露珠提示 (${hintsLeft})
+              </button>
+              <button onclick="speakText('${escapeHtml(q.word).replace(/'/g, "\\'")}')"
+                class="garden-btn flex items-center gap-1.5 px-4 py-2 rounded-xl bg-honey-400 hover:bg-honey-300 text-sage-900 font-black text-sm shadow">
+                <span>🔊</span> 聽發音
+              </button>
+            </div>
+          </div>
+
+          <!-- Letter Slots -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-h-[64px] mb-6 px-2">
+            ${slotsHtml}
+          </div>
+
+          <!-- Built-in Anti-Autocomplete Botanical Keyboard -->
+          <div class="${run.answered ? "opacity-50 pointer-events-none" : ""} space-y-2 select-none">
+            ${rows.map((row, rIdx) => `
+              <div class="flex justify-center gap-1 sm:gap-1.5">
+                ${row.map(key => `
+                  <button onclick="stage3Type('${key.toLowerCase()}')"
+                    class="garden-btn flex-1 max-w-[44px] h-11 sm:h-12 rounded-xl bg-white hover:bg-sage-50 active:bg-sage-200 border border-sage-200 border-b-4 text-sage-900 font-en font-bold text-base sm:text-lg shadow-sm">
+                    ${key}
+                  </button>
+                `).join("")}
+                ${rIdx === 2 ? `
+                  <button onclick="stage3Backspace()"
+                    class="garden-btn px-3 sm:px-4 h-11 sm:h-12 rounded-xl bg-rose-100 hover:bg-rose-200 border border-rose-300 border-b-4 text-rose-900 font-black text-sm sm:text-base">
+                    ⌫
+                  </button>` : ""}
+              </div>
+            `).join("")}
+
+            <div class="flex justify-center gap-2 pt-2">
+              <button onclick="stage3Clear()" class="garden-btn px-4 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-900 font-bold text-sm">
+                清空
+              </button>
+              <button onclick="submitStage3()" ${typedNoSpace.length === 0 ? "disabled" : ""}
+                class="garden-btn px-8 py-2.5 rounded-xl bg-sage-700 hover:bg-sage-900 disabled:opacity-40 text-white font-black text-base shadow">
+                ✓ 送出拼字
+              </button>
+            </div>
+            <p class="text-center text-[11px] text-sage-600 font-bold pt-1">
+              電腦版可直接用實體鍵盤打字＋Enter 送出（片語空格已自動留白，只需輸入字母）
+            </p>
+          </div>
+
+          <div id="stage-feedback" class="mt-4"></div>
+        </div>
+      `;
+    }
+
+    function stage3Type(letter) {
+      const run = state.run;
+      if (!run || run.stage.id !== 3 || run.answered) return;
+      const q = run.questions[run.index];
+      const maxLen = q.word.replace(/\s+/g, "").length;
+      if (run.s3Input.length >= maxLen) return;
+      playSfx("click");
+      run.s3Input += letter;
+      renderStage();
+    }
+
+    function stage3Backspace() {
+      const run = state.run;
+      if (!run || run.stage.id !== 3 || run.answered || run.s3Input.length === 0) return;
+      playSfx("click");
+      run.s3Input = run.s3Input.slice(0, -1);
+      renderStage();
+    }
+
+    function stage3Clear() {
+      const run = state.run;
+      if (!run || run.stage.id !== 3 || run.answered) return;
+      playSfx("click");
+      run.s3Input = "";
+      renderStage();
+    }
+
+    function useStage3Hint() {
+      const run = state.run;
+      if (!run || run.stage.id !== 3 || run.answered || run.s3HintsUsed >= 2) return;
+      const q = run.questions[run.index];
+      const cleanTarget = q.word.replace(/\s+/g, "");
+      let prefix = "";
+      for (let i = 0; i < run.s3Input.length; i++) {
+        if (run.s3Input[i].toLowerCase() === cleanTarget[i].toLowerCase()) {
+          prefix += cleanTarget[i];
+        } else {
+          break;
+        }
+      }
+      if (prefix.length < cleanTarget.length) {
+        playSfx("click");
+        run.s3Input = prefix + cleanTarget[prefix.length];
+        run.s3HintsUsed++;
+        renderStage();
+      }
+    }
+
+    function submitStage3() {
+      const run = state.run;
+      if (!run || run.stage.id !== 3 || run.answered || run.s3Input.length === 0) return;
+      run.answered = true;
+
+      const q = run.questions[run.index];
+      const isCorrect = normalizeText(run.s3Input) === normalizeText(q.word);
+
+      renderStage();
+      const fb = document.getElementById("stage-feedback");
+
+      if (isCorrect) {
+        run.correctCount++;
+        playSfx("correct");
+        speakText(q.word);
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-900 animate-hit">
+            <div class="font-black">✅ 陽光綻放！拼字完全正確：<span class="font-en ml-1">${escapeHtml(q.word)}</span></div>
+            <button onclick="nextQuestion()" class="garden-btn px-5 py-2 rounded-xl bg-sage-700 hover:bg-sage-900 text-white font-black text-sm">下一題 ➔</button>
+          </div>`;
+      } else {
+        run.mistakes++;
+        run.missedItems.push({ en: q.word, zh: q.zh });
+        playSfx("wrong");
+        speakText(q.word);
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-900 animate-shake">
+            <div class="font-bold text-sm sm:text-base">❌ 差一點點！正確拼法是：<span class="font-en font-black text-lg underline ml-1">${escapeHtml(q.word)}</span></div>
+            <button onclick="nextQuestion()" class="garden-btn px-5 py-2 rounded-xl bg-sage-900 hover:bg-sage-700 text-white font-black text-sm">下一題 ➔</button>
+          </div>`;
+      }
+    }
+
+    // Physical Keyboard Listener for Stage 3
+    window.addEventListener("keydown", (e) => {
+      if (state.view !== "stage" || !state.run || state.run.stage.id !== 3) return;
+      if (!document.getElementById("profile-modal").classList.contains("hidden")) return;
+
+      if (state.run.answered) {
+        if (e.key === "Enter") { e.preventDefault(); nextQuestion(); }
+        return;
+      }
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        stage3Type(e.key.toLowerCase());
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        stage3Backspace();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        submitStage3();
+      }
+    });
+
+    /*************************************************************************
+     * STAGE 4: 蝶舞涼亭 — 對話選擇練習
+     *************************************************************************/
+    function renderStage4Body() {
+      const run = state.run;
+      const q = run.questions[run.index];
+
+      return `
+        <div class="garden-card rounded-3xl p-5 sm:p-7">
+          <!-- Garden Chat Bubble -->
+          <div class="flex items-start gap-3 sm:gap-4 mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-lavender-500 to-blossom-500 border-2 border-white flex items-center justify-center text-3xl shadow-md shrink-0">
+              🦋
+            </div>
+            <div class="flex-1 bg-sage-50 rounded-2xl rounded-tl-none p-4 border-2 border-sage-200 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-black text-sage-600">涼亭夥伴問你：</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="toggleStage4Zh()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sage-100 border border-sage-200 text-sage-900 text-xs font-bold">
+                    👀 ${run.s4ShowZh ? "隱藏中文" : "中文提示"}
+                  </button>
+                  <button onclick="speakText('${escapeHtml(q.speakerA).replace(/'/g, "\\'")}')"
+                    class="px-2.5 py-1 rounded-lg bg-honey-400 hover:bg-honey-300 text-sage-900 text-xs font-black">
+                    🔊 重聽
+                  </button>
+                </div>
+              </div>
+              <div class="text-xl sm:text-2xl font-en font-bold text-sage-900 leading-snug">
+                "${escapeHtml(q.speakerA)}"
+              </div>
+              ${run.s4ShowZh ? `<div class="text-sm font-bold text-sage-600 mt-1.5">中文提示：${escapeHtml(q.zhHint)}</div>` : ""}
+            </div>
+          </div>
+
+          <!-- 4 Reply Options -->
+          <div class="space-y-2.5">
+            ${q.options.map((opt, idx) => `
+              <div class="flex items-stretch gap-2">
+                <button onclick="speakText('${escapeHtml(opt).replace(/'/g, "\\'")}')" title="試聽選項發音"
+                  class="garden-btn px-3 rounded-2xl bg-sage-100 hover:bg-honey-300 text-sage-900 font-bold text-base shrink-0">
+                  🔊
+                </button>
+                <button onclick="handleStage4Pick(${idx})" id="s4-opt-${idx}"
+                  class="garden-btn flex-1 text-left px-4 py-3.5 rounded-2xl bg-white hover:bg-sage-50 border-2 border-sage-200 hover:border-sage-600 font-en font-semibold text-base sm:text-lg text-sage-900 shadow-sm">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sage-700 text-honey-300 text-xs font-black mr-2">${String.fromCharCode(65 + idx)}</span>
+                  ${escapeHtml(opt)}
+                </button>
+              </div>
+            `).join("")}
+          </div>
+
+          <div id="stage-feedback" class="mt-5"></div>
+        </div>
+      `;
+    }
+
+    function toggleStage4Zh() {
+      playSfx("click");
+      state.run.s4ShowZh = !state.run.s4ShowZh;
+      renderStage();
+    }
+
+    function handleStage4Pick(idx) {
+      const run = state.run;
+      if (run.answered) return;
+      run.answered = true;
+
+      const q = run.questions[run.index];
+      const isCorrect = idx === q.answer;
+      const pickedBtn = document.getElementById(`s4-opt-${idx}`);
+      const rightBtn = document.getElementById(`s4-opt-${q.answer}`);
+      const fb = document.getElementById("stage-feedback");
+
+      if (isCorrect) {
+        run.correctCount++;
+        playSfx("correct");
+        pickedBtn.className = "flex-1 text-left px-4 py-3.5 rounded-2xl bg-sage-600 border-2 border-sage-700 font-en font-bold text-base sm:text-lg text-white shadow-md animate-hit";
+        fb.innerHTML = `
+          <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-black text-base">✅ 回答得太棒了！</div>
+              <button onclick="nextQuestion()" class="garden-btn px-5 py-2 rounded-xl bg-sage-700 hover:bg-sage-900 text-white font-black text-sm">下一題 ➔</button>
+            </div>
+            <div class="text-sm font-bold text-emerald-900">🌿 文法小叮嚀：${escapeHtml(q.tip)}</div>
+          </div>`;
+      } else {
+        run.mistakes++;
+        run.missedItems.push({ en: `${q.speakerA} → ${q.options[q.answer]}`, zh: q.tip });
+        playSfx("wrong");
+        pickedBtn.className = "flex-1 text-left px-4 py-3.5 rounded-2xl bg-rose-500 border-2 border-rose-700 font-en font-semibold text-base sm:text-lg text-white shadow-md animate-shake";
+        rightBtn.className = "flex-1 text-left px-4 py-3.5 rounded-2xl bg-sage-600 border-2 border-sage-700 font-en font-bold text-base sm:text-lg text-white shadow-md";
+        fb.innerHTML = `
+          <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-950 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-black text-base">❌ 踩到文法小陷阱囉！</div>
+              <button onclick="nextQuestion()" class="garden-btn px-5 py-2 rounded-xl bg-sage-900 hover:bg-sage-700 text-white font-black text-sm">下一題 ➔</button>
+            </div>
+            <div class="text-sm font-bold text-rose-900">🌿 文法小叮嚀：${escapeHtml(q.tip)}</div>
+          </div>`;
+      }
+    }
+
+    function nextQuestion() {
+      playSfx("click");
+      state.run.index++;
+      prepareQuestion();
+    }
+
+    /*************************************************************************
+     * 9. RESULT SCREEN, 3D FLIP FLOWER REWARD CARD & MISTAKE PRUNING NOTES
+     *************************************************************************/
+    function finishStage() {
+      state.view = "result";
+      const run = state.run;
+      const passed = run.mistakes <= run.stage.maxMistakes;
+      if (passed) {
+        if (!state.basket.clearedStages.includes(run.stage.id)) {
+          state.basket.clearedStages.push(run.stage.id);
+          saveBasket();
+        }
+        playSfx("bloom");
+        spawnPetalConfetti();
+      }
+      renderResult();
+    }
+
+    function renderResult() {
+      const run = state.run;
+      const st = run.stage;
+      const total = run.questions.length;
+      const passed = run.mistakes <= st.maxMistakes;
+      const accuracy = Math.round((run.correctCount / total) * 100);
+
+      const main = document.getElementById("app-main");
+      main.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5 animate-pop">
+          <!-- Main Result Card -->
+          <div class="garden-card relative rounded-3xl p-6 sm:p-8 text-center">
+            ${passed ? `
+              <div class="bloom-stamp absolute top-4 right-4 px-3.5 py-1.5 rounded-full text-white text-xs font-black rotate-6">
+                🌸 已綻放
+              </div>` : ""}
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sage-700 text-honey-300 text-xs font-black mb-3">
+              <span>${st.icon} 第 ${st.id} 關：${st.name}</span>
+              <span>・</span>
+              <span>${escapeHtml(run.unitLabel)}</span>
+            </div>
+
+            ${state.profileName ? `<div class="text-sm font-black text-sage-700 mb-1">小園丁：${escapeHtml(state.profileName)}</div>` : ""}
+
+            <div class="text-5xl sm:text-6xl my-2">${passed ? "💐" : "🌱"}</div>
+            <h2 class="text-2xl sm:text-3xl font-black ${passed ? "text-sage-700" : "text-rose-700"}">
+              ${passed ? "🌸 過關成功！花朵盛開囉！" : "差一點點就綻放囉！"}
+            </h2>
+            <p class="text-sm sm:text-base text-sage-900/80 font-bold mt-1">
+              ${passed
+                ? `恭喜達成「${st.passLabel}」！快點擊下方神秘花語獎勵卡翻開你的獎品吧！`
+                : `本關過關條件為「${st.passLabel}」，先看看下方錯題修剪筆記，再挑戰一次一定行！`
+              }
+            </p>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
+              <div class="p-3 rounded-2xl bg-sage-50 border border-sage-200">
+                <div class="text-xs font-bold text-sage-600">答對題數</div>
+                <div class="text-2xl font-black text-sage-700">${run.correctCount} / ${total}</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-sage-50 border border-sage-200">
+                <div class="text-xs font-bold text-sage-600">正確率</div>
+                <div class="text-2xl font-black text-sage-700">${accuracy}%</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-sage-50 border border-sage-200">
+                <div class="text-xs font-bold text-sage-600">錯誤題數</div>
+                <div class="text-2xl font-black ${passed ? "text-sage-700" : "text-rose-600"}">${run.mistakes} 題</div>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Flip Reward Card (Only if Passed) -->
+            ${passed ? renderRewardFlipCard() : ""}
+
+            <!-- Bottom Actions -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-6 pt-5 border-t border-sage-200">
+              <button onclick="startStage(${st.id})" class="garden-btn px-6 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-black text-sm sm:text-base shadow">
+                🔄 再挑戰一次
+              </button>
+              <button onclick="goHome()" class="garden-btn px-6 py-3 rounded-2xl bg-sage-900 hover:bg-sage-700 text-honey-300 font-black text-sm sm:text-base shadow">
+                🌿 回到花園地圖
+              </button>
+            </div>
+          </div>
+
+          <!-- Mistake Pruning Notes -->
+          ${run.missedItems.length > 0 ? `
+            <div class="garden-card rounded-3xl p-5 sm:p-6">
+              <h3 class="text-lg font-black text-sage-900 mb-3 flex items-center gap-2">
+                <span>✂️</span> 錯題修剪筆記（共 ${run.missedItems.length} 題）
+              </h3>
+              <div class="space-y-2.5">
+                ${run.missedItems.map(item => `
+                  <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-sage-50 border border-sage-200">
+                    <div>
+                      <div class="font-en font-bold text-base sm:text-lg text-sage-900">${escapeHtml(item.en)}</div>
+                      <div class="text-xs sm:text-sm font-bold text-sage-700">${escapeHtml(item.zh)}</div>
+                    </div>
+                    <button onclick="speakText('${escapeHtml(item.en.split("→")[0].trim()).replace(/'/g, "\\'")}')"
+                      class="garden-btn px-3 py-2 rounded-xl bg-honey-400 hover:bg-honey-300 text-sage-900 font-black text-xs shrink-0">
+                      🔊 重聽
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderRewardFlipCard() {
+      const run = state.run;
+      const res = run.drawResult;
+      const foilClass = res ? (res.tier === "large" ? "foil-large" : res.tier === "medium" ? "foil-medium" : "foil-small") : "foil-small";
+      const icon = res ? (res.tier === "large" ? "💐" : res.tier === "medium" ? "🌻" : "🌱") : "🌸";
+
+      return `
+        <div class="mt-4 p-5 sm:p-6 rounded-3xl bg-gradient-to-b from-sage-50 to-blossom-100/40 border-2 border-blossom-400/50">
+          <div class="text-sm font-black text-sage-900 mb-1">
+            ${run.hasDrawn ? "🎉 已自動存入右上角「🧺 花園獎勵籃」！" : "🌸 過關成功！點擊開啟神秘花語獎勵卡"}
+          </div>
+          <div class="text-xs font-bold text-sage-600 mb-4">本關獎勵：${run.stage.rewardLabel}</div>
+
+          <div class="flip-scene">
+            <div id="reward-flip-card" onclick="flipRewardCard()" class="flip-card ${run.isFlipped ? "is-flipped" : "cursor-pointer hover:scale-[1.02] transition"}">
+              <!-- Front Face (Mystery Flower Card) -->
+              <div class="flip-face bg-gradient-to-br from-sage-700 via-sage-600 to-emerald-800 border-4 border-honey-400 flex flex-col items-center justify-center p-6 text-white shadow-xl">
+                <div class="text-6xl mb-3 animate-bounce">🌷</div>
+                <div class="text-xs font-black tracking-widest uppercase text-honey-300">Mystery Flower Card</div>
+                <div class="text-2xl font-black mt-1">神秘花語獎勵卡</div>
+                <div class="mt-4 px-4 py-1.5 rounded-full bg-white/20 text-xs font-bold">點擊翻開領獎 ✨</div>
+              </div>
+
+              <!-- Back Face (Revealed Tier & Count) -->
+              <div class="flip-face flip-back ${foilClass} border-4 border-white/80 flex flex-col items-center justify-center p-6 text-white">
+                <div class="text-6xl mb-2">${icon}</div>
+                <div class="text-xs font-black tracking-widest uppercase opacity-90">Garden Reward</div>
+                <div class="text-3xl font-black mt-1">${res ? escapeHtml(res.tierLabel) : ""}</div>
+                <div class="mt-3 px-6 py-2 rounded-full bg-black/25 backdrop-blur-sm text-2xl font-black text-honey-300">
+                  獲得 ${res ? res.count : 0} 張！
+                </div>
+                ${state.profileName ? `<div class="mt-3 text-xs font-bold opacity-90">${escapeHtml(state.profileName)}</div>` : ""}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipRewardCard() {
+      const run = state.run;
+      if (!run || run.hasDrawn) return;
+      run.hasDrawn = true;
+
+      let tier = "small";
+      let tierLabel = "小獎卡";
+      let count = 1;
+
+      if (run.stage.id === 1) {
+        // Stage 1: 小獎卡 1~6 張
+        tier = "small";
+        tierLabel = "小獎卡";
+        count = Math.floor(Math.random() * 6) + 1;
+      } else if (run.stage.id === 2) {
+        // Stage 2: 小獎卡 1~10 張
+        tier = "small";
+        tierLabel = "小獎卡";
+        count = Math.floor(Math.random() * 10) + 1;
+      } else if (run.stage.id === 3) {
+        // Stage 3: 中獎卡 1~8 張
+        tier = "medium";
+        tierLabel = "中獎卡";
+        count = Math.floor(Math.random() * 8) + 1;
+      } else if (run.stage.id === 4) {
+        // Stage 4: 70% 中獎卡 (1~8 張) / 30% 大獎卡 (1~2 張)
+        if (Math.random() < 0.30) {
+          tier = "large";
+          tierLabel = "大獎卡";
+          count = Math.floor(Math.random() * 2) + 1;
+        } else {
+          tier = "medium";
+          tierLabel = "中獎卡";
+          count = Math.floor(Math.random() * 8) + 1;
+        }
+      }
+
+      run.drawResult = { tier, tierLabel, count };
+
+      // Save to localStorage basket
+      state.basket[tier] += count;
+      const now = new Date();
+      const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      state.basket.history.unshift({
+        stageName: `第 ${run.stage.id} 關：${run.stage.name}`,
+        unitLabel: run.unitLabel,
+        tier,
+        tierLabel,
+        count,
+        time: timeStr
+      });
+      saveBasket();
+
+      // Render back face content first, then trigger smooth 3D flip
+      renderResult();
+      setTimeout(() => {
+        if (state.run !== run) return;
+        run.isFlipped = true;
+        const cardEl = document.getElementById("reward-flip-card");
+        if (cardEl) cardEl.classList.add("is-flipped");
+        playSfx("bloom");
+        spawnPetalConfetti();
+      }, 40);
+    }
+
+    /*************************************************************************
+     * 10. INITIALIZATION
+     *************************************************************************/
+    window.addEventListener("DOMContentLoaded", () => {
+      initBackgroundPetals();
+      updateHeaderUI();
+      renderHome();
+    });
+  </script>
+</body>
+</html>
